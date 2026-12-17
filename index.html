@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LILIUM // ARCHIVO</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Capas atmosféricas PS2 / CRT -->
+  <div class="crt-overlay"></div>
+  <div class="vignette"></div>
+
+  <header class="navbar">
+    <div class="logo">
+      <span class="rec-dot">●</span> LILIUM <span class="sub-code">[QSMP-04]</span>
+    </div>
+    
+    <nav class="nav-links">
+      <a href="#inicio" data-i18n="nav_home">Inicio</a>
+      <a href="#miembros" data-i18n="nav_members">Miembros</a>
+      <a href="#cronicas" data-i18n="nav_lore">Crónicas</a>
+      <a href="#reglas" data-i18n="nav_rules">Reglas</a>
+    </nav>
+
+    <div class="lang-selector">
+      <select id="language-select" aria-label="Idioma">
+        <option value="es">[ ES ] ESPAÑOL</option>
+        <option value="en">[ EN ] ENGLISH</option>
+        <option value="pt">[ PT ] PORTUGUÊS</option>
+        <option value="pl">[ PL ] POLSKI</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <!-- Pantalla Principal tipo Menú de Inicio -->
+    <section id="inicio" class="hero">
+      <p class="system-msg">CAMERA OBSCURA // MEMORY CARD SLOT 1</p>
+      <h1 data-i18n="hero_title">Bienvenidos a la Facción Lilium</h1>
+      <p class="hero-desc" data-i18n="hero_subtitle">Un refugio de historia, misterio y comunidad dentro de QSMP Live.</p>
+      
+      <div class="menu-actions">
+        <a href="https://discord.gg" target="_blank" class="btn-horror" data-i18n="btn_join">
+          ▶ UNIRSE AL DISCORD
+        </a>
+      </div>
+    </section>
+
+    <!-- Miembros (Estilo Expedientes / Archivos) -->
+    <section id="miembros" class="section">
+      <div class="section-header">
+        <h2 data-i18n="members_title">Miembros Destacados</h2>
+        <span class="file-code">FILE_01 // ROSTER</span>
+      </div>
+      
+      <div class="grid">
+        <div class="dossier-card">
+          <div class="dossier-top">
+            <span>NO. 001</span>
+            <span class="status-tag">ACTIVO</span>
+          </div>
+          <h3>Líder / Fundador</h3>
+          <p data-i18n="member_1_desc">Guía de la facción y protector del legado de Lilium.</p>
+        </div>
+
+        <div class="dossier-card">
+          <div class="dossier-top">
+            <span>NO. 002</span>
+            <span class="status-tag">ACTIVO</span>
+          </div>
+          <h3>Diplomático</h3>
+          <p data-i18n="member_2_desc">Encargado de alianzas internacionales y tratados de paz.</p>
+        </div>
+
+        <div class="dossier-card">
+          <div class="dossier-top">
+            <span>NO. 003</span>
+            <span class="status-tag">ACTIVO</span>
+          </div>
+          <h3>Arquitecto</h3>
+          <p data-i18n="member_3_desc">Constructor de los santuarios y defensas del territorio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crónicas (Estilo Notas encontradas en el suelo) -->
+    <section id="cronicas" class="section">
+      <div class="section-header">
+        <h2 data-i18n="lore_title">Crónicas de Lilium</h2>
+        <span class="file-code">FILE_02 // MEMO</span>
+      </div>
+
+      <div class="memo-paper">
+        <div class="memo-meta">REGISTRO #01 — FECHA DESCONOCIDA</div>
+        <h3 data-i18n="lore_1_title">El Despertar del Lirio</h3>
+        <p data-i18n="lore_1_desc">Los primeros exploradores establecen el campamento base y juran proteger el territorio.</p>
+      </div>
+    </section>
+
+    <!-- Reglas (Estilo Advertencia de Pantalla Inicial) -->
+    <section id="reglas" class="section">
+      <div class="section-header">
+        <h2 data-i18n="rules_title">Normativa de Rol y Comunidad</h2>
+        <span class="file-code">FILE_03 // WARNING</span>
+      </div>
+
+      <ul class="rules-list">
+        <li data-i18n="rule_1">1. Respeto absoluto entre todos los jugadores (OOC).</li>
+        <li data-i18n="rule_2">2. Separar siempre los conflictos de personaje (IC) de la vida real.</li>
+        <li data-i18n="rule_3">3. Seguir las indicaciones de los moderadores en cada idioma.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer_text">Facción Lilium • Comunidad no oficial de QSMP Live</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
 
