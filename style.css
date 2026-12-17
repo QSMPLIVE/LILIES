@@ -1,0 +1,316 @@
+:root {
+  --bg: #090908;
+  --surface: #11110f;
+  --border: #2b2925;
+  --bone: #d4cfc3;
+  --fog: #7d7a72;
+  --blood: #8a1c1c;
+  --blood-glow: #b82525;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important; /* Cero bordes redondeados modernos */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--bone);
+  font-family: 'Courier Prime', monospace;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Efecto de líneas horizontales CRT / TV antigua */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.35) 50%
+  );
+  background-size: 100% 3px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* Viñeta oscura en los bordes como visor de cámara */
+.vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.92);
+  z-index: 998;
+  pointer-events: none;
+}
+
+/* Barra superior estilo HUD minimalista */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: rgba(12, 12, 10, 0.95);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  color: var(--bone);
+}
+
+.rec-dot {
+  color: var(--blood-glow);
+  font-size: 0.9rem;
+  animation: blink 1.8s infinite;
+}
+
+.sub-code {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.75rem;
+  color: var(--fog);
+  letter-spacing: 1px;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+.nav-links a {
+  color: var(--fog);
+  text-decoration: none;
+  margin: 0 1rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--bone);
+  text-shadow: 0 0 8px rgba(212, 207, 195, 0.5);
+}
+
+.nav-links a:hover::before {
+  content: "› ";
+  color: var(--blood-glow);
+}
+
+#language-select {
+  background: var(--bg);
+  color: var(--bone);
+  border: 1px solid var(--border);
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+#language-select:focus {
+  outline: 1px solid var(--blood);
+}
+
+/* Pantalla principal estilo menú de título */
+.hero {
+  text-align: center;
+  padding: 6rem 1.5rem 5rem;
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(circle at center, #181714 0%, #090908 75%);
+}
+
+.system-msg {
+  font-size: 0.75rem;
+  color: var(--fog);
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-shadow: 2px 2px 0px #000, 0 0 18px rgba(212, 207, 195, 0.2);
+  margin-bottom: 1.2rem;
+}
+
+.hero-desc {
+  color: var(--fog);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-size: 0.95rem;
+}
+
+/* Botón estilo selección de menú clásico */
+.btn-horror {
+  display: inline-block;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.8rem 2.2rem;
+  text-decoration: none;
+  letter-spacing: 3px;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.btn-horror:hover {
+  border-color: var(--blood-glow);
+  background-color: rgba(138, 28, 28, 0.18);
+  color: #fff;
+  text-shadow: 0 0 8px var(--blood-glow);
+}
+
+/* Secciones */
+.section {
+  max-width: 960px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.file-code {
+  font-size: 0.75rem;
+  color: var(--blood-glow);
+  letter-spacing: 2px;
+}
+
+/* Tarjetas tipo expediente */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.dossier-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.dossier-card:hover {
+  border-color: var(--fog);
+}
+
+.dossier-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--fog);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.status-tag {
+  color: var(--blood-glow);
+}
+
+.dossier-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: 1px;
+}
+
+.dossier-card p {
+  font-size: 0.9rem;
+  color: var(--fog);
+}
+
+/* Nota / Documento encontrado (Crónicas) */
+.memo-paper {
+  background: #13120f;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood);
+  padding: 2rem;
+}
+
+.memo-meta {
+  font-size: 0.75rem;
+  color: var(--fog);
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.memo-paper h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+  color: var(--bone);
+}
+
+/* Lista de advertencias / Reglas */
+.rules-list {
+  list-style: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.5rem 2rem;
+}
+
+.rules-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.92rem;
+  color: var(--bone);
+}
+
+.rules-list li:last-child {
+  border-bottom: none;
+}
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--fog);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  margin-top: 5rem;
+}
+
+/* Adaptación móvil */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .hero h1 {
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+  }
+}
